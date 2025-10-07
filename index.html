@@ -2,26 +2,27 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>一言纯文本</title>
     <script>
-        fetch('https://v1.hitokoto.cn/?c=j&encode=json')
+        // 获取URL参数
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get('c') || 'j';
+        
+        // 设置响应头为纯文本
+        fetch(`https://v1.hitokoto.cn/?c=${category}&encode=json`)
             .then(response => response.json())
             .then(data => {
-                const hitokoto = data.hitokoto;
-                const from = data.from;
-                const fromWho = data.from_who || '';
+                const text = data.from_who 
+                    ? `${data.hitokoto} —— ${data.from}（${data.from_who}）`
+                    : `${data.hitokoto} —— ${data.from}`;
                 
-                // 组合文本格式：句子 —— 出处（作者）
-                const text = fromWho 
-                    ? `${hitokoto} —— ${from}（${fromWho}）`
-                    : `${hitokoto} —— ${from}`;
-                
-                // 设置整个文档内容为纯文本
+                // 替换整个文档为纯文本
+                document.open('text/plain');
                 document.write(text);
                 document.close();
             })
             .catch(error => {
-                document.write('获取一言失败，请刷新重试');
+                document.open('text/plain');
+                document.write('获取一言失败');
                 document.close();
             });
     </script>
