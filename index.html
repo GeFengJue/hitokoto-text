@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>一言纯文本</title>
+    <script>
+        fetch('https://v1.hitokoto.cn/?c=j&encode=json')
+            .then(response => response.json())
+            .then(data => {
+                const hitokoto = data.hitokoto;
+                const from = data.from;
+                const fromWho = data.from_who || '';
+                
+                // 组合文本格式：句子 —— 出处（作者）
+                const text = fromWho 
+                    ? `${hitokoto} —— ${from}（${fromWho}）`
+                    : `${hitokoto} —— ${from}`;
+                
+                // 设置整个文档内容为纯文本
+                document.write(text);
+                document.close();
+            })
+            .catch(error => {
+                document.write('获取一言失败，请刷新重试');
+                document.close();
+            });
+    </script>
+</head>
+<body>
+</body>
+</html>
